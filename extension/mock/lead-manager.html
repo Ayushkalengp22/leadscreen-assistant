@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>Lead Manager (MOCK)</title><link rel="stylesheet" href="mock.css" /></head>
+<body>
+<header role="banner" class="topbar">
+  <div class="logo">M indiamart <small>MOCK</small></div>
+  <nav class="topnav"><a href="lead-manager.html">Lead Manager</a><a href="buyleads.html">BuyLeads</a></nav>
+</header>
+<main style="max-width:900px;margin:20px auto">
+  <h2>Lead Manager: contacted buyers</h2>
+  <table class="lm"><thead><tr><th>Product</th><th>Country</th><th>Contacted</th></tr></thead><tbody id="rows"></tbody></table>
+  <p id="empty">No buyers contacted yet.</p>
+</main>
+<script>
+  const list = JSON.parse(localStorage.getItem('mockLeadManager') ?? '[]');
+  document.getElementById('empty').hidden = list.length > 0;
+  document.getElementById('rows').innerHTML = list
+    .map((l) => `<tr><td>${l.title}</td><td>${l.country}</td><td>${l.at}</td></tr>`)
+    .join('');
+</script>
+</body>
+</html>

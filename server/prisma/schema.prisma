@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// One client company / seller account.
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  name          String
+  passwordHash  String
+  planExpiresAt DateTime?
+  createdAt     DateTime  @default(now())
+
+  devices  Device[]
+  settings Settings?
+  seen     SeenLead[]
+  attempts Attempt[]
+}
+
+/// An installed extension (one Chrome profile). Authenticates with a long-lived token.
+model Device {
+  id          String    @id @default(uuid())
+  userId      String
+  name        String
+  tokenHash   String    @unique
+  lastSeenAt  DateTime?
+  /// Run mode reported by the extension: idle, preview, capture, awaiting_review, paused.
+  lastMode    String?
+  lastMessage String?
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attempts Attempt[]
+
+  @@index([userId])
+}
+
+/// Rules + limits, edited from the dashboard or the extension. `version` guards against lost updates.
+model Settings {
+  userId    String   @id
+  rules     Json
+  limits    Json
+  version   Int      @default(1)
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// Every lead the extension evaluated (one row per fingerprint per user).
+model SeenLead {
+  id              String   @id @default(uuid())
+  userId          String
+  fingerprint     String
+  title           String
+  country         String?
+  category        String[]
+  quantityText    String?
+  intent          String?
+  ageText         String?
+  contacts        String[]
+  decision        String // match | skip
+  reasons         String[]
+  matchedKeywords String[]
+  firstSeenAt     DateTime @default(now())
+  lastSeenAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, fingerprint])
+  @@index([userId, firstSeenAt])
+}
+
+/// A Contact Buyer Now dispatch. The id is created by the extension so uploads are idempotent.
+model Attempt {
+  id          String    @id
+  userId      String
+  deviceId    String?
+  fingerprint String
+  title       String
+  at          DateTime
+  status      String // pending_review | confirmed | not_captured
+  reviewedAt  DateTime?
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device Device? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+
+  @@index([userId, at])
+}

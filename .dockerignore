@@ -1,0 +1,7 @@
+**/node_modules
+**/dist
+**/.env
+.git
+extension
+!extension/package.json
+*.zip

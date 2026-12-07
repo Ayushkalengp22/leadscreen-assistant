@@ -1,0 +1,23 @@
+# Render Blueprint: one web service (API + dashboard) and one PostgreSQL database.
+# In Render: New → Blueprint → pick this repository. Plan names may change; adjust if Render rejects them.
+services:
+  - type: web
+    name: buylead-assistant
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: buylead-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_TIME_ZONE
+        value: Asia/Kolkata
+databases:
+  - name: buylead-db
+    plan: basic-256mb
+    region: singapore
+    postgresMajorVersion: "16"
