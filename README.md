@@ -76,7 +76,7 @@ The mock page is now at http://localhost:5555/buyleads.html
 1. Open `chrome://extensions` in Chrome.
 2. Turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select the `extension/dist` folder.
-4. Optional: click the puzzle icon in the toolbar and pin **BuyLead Assistant**.
+4. Optional: click the puzzle icon in the toolbar and pin **BuyLead Assistant (dev)**.
 
 **Step 4: open the side panel.**
 
