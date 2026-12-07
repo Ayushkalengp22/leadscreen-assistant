@@ -16,7 +16,7 @@ which only ever adds tables or columns from `server/prisma/migrations`.
 
 ## Option A: Render (simplest)
 
-1. Push this repository to GitHub (private).
+1. Fork or push this repository to your own GitHub account.
 2. Render → **New → Blueprint** → pick the repository. `render.yaml` creates the web service and
    the database, and generates `JWT_SECRET`.
 3. When it is live, open the service **Shell** and create the client account:
