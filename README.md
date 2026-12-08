@@ -48,6 +48,9 @@ cd leadscreen-assistant
 npm install
 ```
 
+Got the code as a **zip file** instead? Unzip it, open a terminal in the unzipped
+`leadscreen-assistant` folder and run `npm install`.
+
 `npm install` installs everything for all parts (extension, server, dashboard) in one go.
 
 ## 3. Try the extension on the mock page
