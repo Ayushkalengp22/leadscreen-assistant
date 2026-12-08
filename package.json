@@ -2,8 +2,14 @@
   "name": "buylead-assistant",
   "private": true,
   "version": "0.1.0",
-  "workspaces": ["packages/*", "extension", "server", "dashboard"],
+  "workspaces": [
+    "packages/*",
+    "extension",
+    "server",
+    "dashboard"
+  ],
   "scripts": {
+    "postinstall": "node -e \"require('fs').existsSync('server/prisma/schema.prisma') && require('child_process').execSync('npm run db:generate -w @bla/server', {stdio: 'inherit'})\"",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   }
